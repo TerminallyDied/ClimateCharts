@@ -1,19 +1,47 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
 
 void main() {
-  runApp(const MainApp());
+  runApp( MyApp() );
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
+        appBar: AppBar(
+          backgroundColor: Colors.amber,
+          title: const Text('testing'),
         ),
+        body: ListView.builder(
+          itemBuilder: (_, index) {
+            return Container(
+              color: Colors.primaries[Random().nextInt(Colors.primaries.length)],
+              width: 500,
+              height: 500,
+            );
+          },
+        ),
+
+        bottomNavigationBar: BottomNavigationBar(
+          items: [
+              BottomNavigationBarItem(
+                icon: Icon(Icons.home),
+                label: 'Home'
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.business),
+                label: 'Home'
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.school),
+                label: 'Home'
+              ),
+            ]
+          ),
       ),
     );
   }
